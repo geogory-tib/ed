@@ -1,10 +1,10 @@
 use std::{
     env::args,
-    io::{self, ErrorKind, Stdin, stdin},
+    io::{ErrorKind, stdin},
 };
 
 use crate::{
-    mode::{AppendMode, PrintBuf},
+    mode::{Append_Mode, Print_Mode},
     redio::readFiledata,
 };
 mod mode;
@@ -36,11 +36,11 @@ fn main() {
     let StartingBufferLen = strBuffer.len();
     loop {
         usrBuf.clear();
-        stdin.read_line(&mut usrBuf);
+        let _ = stdin.read_line(&mut usrBuf);
         if usrBuf.ends_with("a\n") {
-            AppendMode(&mut strBuffer, &mut usrBuf);
+            Append_Mode(&mut strBuffer, &mut usrBuf);
         } else if usrBuf.ends_with("p\n") {
-            PrintBuf(&strBuffer);
+            Print_Mode(&strBuffer, &usrBuf);
         } else if usrBuf.ends_with("q\n") {
             if strBufferlen > StartingBufferLen {
                 println!("?");
